@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="MijnRooster">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Je weekrooster, duidelijk op je telefoon.">
+<title>MijnRooster</title>
+<script src="thema.js"></script>
+<link rel="stylesheet" href="stijl.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icoon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<svg class="sr" aria-hidden="true" focusable="false">
+  <symbol id="i-neer" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></symbol>
+  <symbol id="i-rechts" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></symbol>
+  <symbol id="i-links-pijl" viewBox="0 0 24 24"><path d="M21 12H4M10 5l-7 7 7 7"/></symbol>
+  <symbol id="i-rechts-pijl" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7"/></symbol>
+  <symbol id="i-kruis" viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17"/></symbol>
+  <symbol id="i-regel" viewBox="0 0 24 24"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></symbol>
+  <symbol id="i-zon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.500 17.500l1.700 1.700M4.800 19.200l1.700-1.700M17.500 6.500l1.700-1.700"/></symbol>
+  <symbol id="i-maan" viewBox="0 0 24 24"><path d="M20 14.500A8.600 8.600 0 0 1 9.500 4 8.600 8.600 0 1 0 20 14.500z" fill="currentColor"/></symbol>
+</svg>
+
+<main id="app">
+  <div id="proef" class="proef" hidden><span>Voorbeeld</span><button type="button" data-doe="kies">Open je eigen roosters</button></div>
+
+  <!-- Eerste gebruik -->
+  <section id="welkom" class="welkom" hidden>
+    <div class="motief" id="motief" aria-hidden="true"></div>
+    <div class="intro">
+      <h1 class="c" tabindex="-1">Wanneer<br>werk ik?</h1>
+      <p id="welkomtekst">Kies het weekrooster uit Excel. Je ziet meteen je tijden, je vrije dagen en wie er nog meer werkt.</p>
+      <div id="welkomcode" hidden></div>
+      <button type="button" class="knop vol" data-doe="kies" id="kiesknop"><span>Kies je roosters</span><i class="loop"></i></button>
+      <p class="sleep">Of sleep de bestanden naar dit scherm.</p>
+      <div id="fouten" role="alert"></div>
+      <div class="naast"><button type="button" class="tekstknop" data-doe="voorbeeld">Bekijk een voorbeeld</button><button type="button" class="tekstknop" data-doe="code" id="anderecode" hidden>Andere code</button></div>
+      <p class="stil" id="welkomprive">Je bestanden blijven op dit apparaat. Er wordt niets verstuurd.</p>
+      <p class="stil" id="ios" hidden>Zet MijnRooster eerst op je beginscherm (Deel, Zet op beginscherm) en kies daar je roosters. Zo blijven ze bewaard.</p>
+    </div>
+  </section>
+
+  <!-- Wie ben jij? -->
+  <section id="wie" class="wie" hidden>
+    <header><h1 class="c" tabindex="-1">Wie ben jij?</h1><button type="button" class="rond" data-doe="wieterug" id="wieterug" aria-label="Sluiten"><svg width="20" height="20"><use href="#i-kruis"/></svg></button></header>
+    <p id="wieuitleg">Tik op je naam. Die staat er zoals in het rooster.</p>
+    <label class="zoek" id="zoekvak"><span class="sr">Zoek je naam</span><input id="zoek" type="search" placeholder="Zoek je naam" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
+    <div id="namen"></div>
+    <p id="geennaam" class="stil" role="status"></p>
+    <div class="uitweg"><p id="uitwegtekst">Staat je naam er niet bij?</p><button type="button" class="knop licht vol" data-doe="kies">Kies een ander rooster</button><button type="button" class="tekstknop" data-doe="opnieuw" id="opnieuw">Opnieuw beginnen</button></div>
+  </section>
+
+  <!-- Een andere code invullen (alleen als het rooster uit de mail komt) -->
+  <section id="codescherm" class="wie" hidden>
+    <header><h1 class="c" tabindex="-1" id="code-titel">Je code</h1><button type="button" class="rond" data-doe="codeterug" aria-label="Sluiten"><svg width="20" height="20"><use href="#i-kruis"/></svg></button></header>
+    <p id="codeuitleg"></p>
+    <div id="codevak"></div>
+    <p class="stil" id="codestil"></p>
+  </section>
+
+  <!-- Het rooster -->
+  <section id="rooster" hidden>
+    <header class="kop" id="kop">
+      <div class="kopr">
+        <h1><button type="button" class="wk" id="wk" aria-haspopup="dialog"><span class="c">Week <span class="rol" id="wnr"></span></span><svg width="16" height="16" aria-hidden="true"><use href="#i-neer"/></svg><span class="sr">, kies een andere week</span></button></h1>
+        <button type="button" class="vandaag" id="vandaag" hidden>Vandaag</button>
+        <div class="pijl">
+          <button type="button" id="vorige" aria-label="Vorige week"><svg width="24" height="24"><use href="#i-links-pijl"/></svg></button>
+          <button type="button" id="volgende" aria-label="Volgende week"><svg width="24" height="24"><use href="#i-rechts-pijl"/></svg></button>
+        </div>
+      </div>
+      <div class="data"><span id="data" aria-live="polite"></span><span id="totaal" class="totaal"></span>
+        <div class="keus wd-keus" id="weekdag" role="group" aria-label="Laat zien"><button type="button" data-modus="week">Week</button><button type="button" data-modus="dag">Dag</button></div></div>
+    </header>
+    <div class="vlak" id="vlak"></div>
+  </section>
+</main>
+
+<nav class="balk" id="balk" aria-label="Hoofdmenu"><div>
+  <div class="tabs" id="tabs"><button type="button" data-v="mijn" data-t="Mijn rooster">Mijn rooster</button><button type="button" data-v="team" data-t="Hele team">Hele team</button><i></i></div>
+  <div class="rechts">
+    <button type="button" class="thema" id="thema" role="switch" aria-label="Donker scherm"><span class="spoor"><svg width="15" height="15"><use href="#i-zon"/></svg><svg width="14" height="14"><use href="#i-maan"/></svg><i></i></span></button>
+    <button type="button" class="rond" id="instknop" aria-label="Instellingen" aria-haspopup="dialog"><svg width="24" height="24"><use href="#i-regel"/></svg></button>
+  </div>
+</div></nav>
+
+<dialog id="kies" class="blad-op" aria-labelledby="kt">
+  <header><h2 id="kt">Kies een week</h2><button type="button" class="rond" data-sluit aria-label="Sluiten"><svg width="20" height="20"><use href="#i-kruis"/></svg></button></header>
+  <ul id="klijst"></ul>
+</dialog>
+
+<dialog id="inst" class="blad-op" aria-labelledby="it">
+  <header><h2 id="it">Instellingen</h2><button type="button" class="rond" data-sluit aria-label="Sluiten"><svg width="20" height="20"><use href="#i-kruis"/></svg></button></header>
+  <div id="instinhoud"></div>
+</dialog>
+
+<dialog id="uitslag" class="blad-op" aria-labelledby="ut">
+  <header><h2 id="ut"></h2><button type="button" class="rond" data-sluit aria-label="Sluiten"><svg width="20" height="20"><use href="#i-kruis"/></svg></button></header>
+  <div id="uitinhoud"></div>
+</dialog>
+
+<div id="seintje" class="seintje" role="status" hidden></div>
+<div id="los" class="los" hidden><span class="c">Laat maar los</span></div>
+<input id="bestand" type="file" multiple hidden accept=".xlsx,.xlsm,.zip,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/zip,application/x-zip-compressed">
+<noscript>Deze app heeft JavaScript nodig.</noscript>
+
+<script src="lezer.js"></script>
+<script src="voorbeeld.js"></script>
+<script src="verbinding.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
