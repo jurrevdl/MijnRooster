@@ -1,0 +1,233 @@
+/* Ruilen: kaarten op een zachte tafel. Zwart is van jou, wit is van de ander.
+   Gebruikt alleen de kleuren en bouwstenen uit stijl.css. De tafel ligt iets dieper dan de grond, de kaarten liggen erbovenop. */
+:root{--mat:rgb(12 12 16/.055);--matlijn:rgb(12 12 16/.05);--kaartwit:#fff;--kaartlijn:rgb(12 12 16/.07);--kaartschaduw:0 1px 1px rgb(18 18 28/.08),0 8px 18px -8px rgb(18 18 28/.3)}
+[data-theme=dark]{--mat:rgb(255 255 255/.05);--matlijn:rgb(255 255 255/.045);--kaartwit:#2c2c31;--kaartlijn:rgb(255 255 255/.1);--kaartschaduw:0 1px 1px rgb(0 0 0/.4),0 10px 20px -8px rgb(0 0 0/.7)}
+#ruilinhoud,#chefinhoud{padding-top:6px}
+.ruilblad{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.deel{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+.deel>h2{padding:0 4px;font-size:1.0625rem;letter-spacing:-.014em}
+#ruilen .kop:has(#ruilterug:not([hidden])){grid-template-columns:auto minmax(0,1fr) auto}
+#ruilen .kop:has(#ruilterug:not([hidden])) h1{font-size:1.625rem}
+#ruilen .kop:has(#ruilterug:not([hidden])) [data-thema]{grid-column:3}
+#ruilen .vraag:focus,#chef h2:focus,article.mat:focus,#ruilvenster h2:focus{outline:none}
+
+/* De tafel */
+.mat{position:relative;z-index:1;display:block;width:100%;padding:16px;border-radius:28px;background:var(--mat);box-shadow:inset 0 0 0 1px var(--matlijn);text-align:left}
+:is(.mat,.pot) h3{padding:0 2px 12px;font-size:1.0625rem;font-weight:640;letter-spacing:-.014em;text-wrap:balance}
+.mat blockquote,.pot blockquote{margin:0 0 12px;padding:10px 14px;border-radius:16px 16px 16px 5px;background:var(--kaartwit);overflow-wrap:anywhere;white-space:pre-line}
+:is(.mat,.ruilblad)>.knop.licht,.mat .knop.licht{background:var(--kaartwit);box-shadow:var(--kaartschaduw)}
+/* Er is iets onderweg: de andere knoppen wachten even */
+.stuurt button:not(.bezig,[data-sluit],[data-thema]){pointer-events:none}
+.stuurt :is(.knop,.tekstknop,.pilknop,.bieder,#ruilterug,.mensen button):not(.bezig){opacity:.4;transition:opacity .2s .12s}
+.tafel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:end}
+.kant{display:grid;gap:6px;min-width:0}
+.kl{padding:0 3px;font-size:.875rem;font-weight:560;line-height:1.25;color:var(--zacht);overflow-wrap:anywhere}
+.kl:empty{display:none}
+.teken{z-index:2;display:grid;place-items:center;width:40px;height:40px;margin:0 -5px;align-self:end;justify-self:center;translate:0 calc(-1*(var(--kh,148px) - 40px)/2);border-radius:50%;background:var(--grond);box-shadow:0 0 0 .5px var(--glaslijn),0 3px 10px -3px rgb(18 18 28/.3)}
+.teken svg{width:20px;height:20px;stroke-width:2.1}
+
+/* Een dienst als speelkaart */
+.rk{--rand:var(--kaartlijn);position:relative;display:block;width:100%;height:var(--kh,148px);padding:13px 14px;border-radius:20px;background:var(--kaartwit);color:var(--inkt);box-shadow:inset 0 0 0 .5px var(--rand),var(--kaartschaduw);transition:scale .45s var(--veer)}
+.rk.om{--rand:rgb(255 255 255/.14);background:linear-gradient(160deg,#2f2f34,#0d0d0f 60%);color:#fff;--zacht:#c2c2ca}
+[data-theme=dark] .rk.om{--rand:transparent;background:linear-gradient(160deg,#fff,#dcdce2);color:#0c0c0e;--zacht:#55555d}
+button.rk:active{scale:.96;transition-duration:.12s}
+.voor{display:flex;flex-direction:column;height:100%}
+.rd{font-size:.875rem;font-weight:540;line-height:1.2;color:var(--zacht)}
+.rn{margin-top:1px;font-size:2.625rem;font-weight:680;letter-spacing:-.05em;line-height:1.05;font-variant-numeric:proportional-nums lining-nums}
+.rn small{margin-left:.22em;font-size:1rem;font-weight:580;letter-spacing:-.01em}
+.rt{margin-top:auto;font-size:1.0625rem;font-weight:620;letter-spacing:-.025em;line-height:1.25;white-space:nowrap}
+.rt .van b{padding:0 .16em}
+.ru{font-size:.8125rem;line-height:1.3;color:var(--zacht)}
+.rk.klein{--kh:58px;height:auto;min-height:58px;padding:9px 12px 10px;border-radius:16px}
+.klein .rd{font-size:.8125rem}
+.klein .rt{font-size:1rem;margin-top:1px}
+.tafel.klein{--kh:58px}
+.tafel.klein .teken{width:32px;height:32px;margin:0 -1px;translate:0 calc(-1*(58px - 32px)/2)}
+.tafel.klein .teken svg{width:16px;height:16px}
+.tafel.klein .kl{font-size:.8125rem}
+/* Een lege plek op tafel */
+.rk.leeg{display:grid;place-items:center;padding:10px;text-align:center;font-size:.9375rem;font-weight:560;line-height:1.25;color:var(--zacht);background:none;box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--inkt) 26%,transparent)}
+.rk.leeg.wacht{color:var(--inkt);border-color:color-mix(in srgb,var(--inkt) 60%,transparent);background:color-mix(in srgb,var(--kaartwit) 50%,transparent)}
+/* Twee lege kaarten als plaatje */
+.nep{height:112px}
+.begin{padding:22px 18px 18px;text-align:center}
+.begin .tafel{--kh:112px;width:236px;margin:2px auto 20px}
+.begin .kant:first-child .rk{rotate:-6deg}.begin .kant:last-child .rk{rotate:6deg}
+.begin h2{text-wrap:balance}
+.begin p{margin:6px auto 16px;max-width:31em;color:var(--zacht);text-wrap:pretty}
+.inlog .begin p{margin-bottom:2px}
+
+/* Wat betekent het voor jou */
+.gevolg{padding:14px 2px 0;font-size:1.0625rem;font-weight:580;letter-spacing:-.01em;line-height:1.35;text-wrap:pretty}
+.was{padding:4px 2px 0}
+.checks{display:grid;gap:7px;padding:12px 2px 0;font-size:.9375rem;line-height:1.35}
+.checks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;color:var(--zacht)}
+.checks svg{width:20px;height:20px;stroke-width:1.9}
+.checks b{font-weight:640;color:var(--inkt)}
+.checks .let{color:var(--inkt);font-weight:560}
+.checks .let svg{color:var(--opgeel);background:var(--geel);border-radius:50%;scale:1.05}
+[data-theme=dark] .checks .let svg{color:#191500}
+.knoppen{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.knoppen .knop{flex:1 1 auto;min-height:50px;padding:0 16px;font-size:1rem}
+.knoppen .knop:first-child:not(:only-child){flex:1 1 100%}
+.knoppen:has(.vraagje) .knop{flex:1 1 40%}
+.vraagje{flex:1 1 100%;font-weight:580;text-wrap:pretty}
+.onder1 .knop{flex:1 1 100%}
+.onder1 .tekstknop{margin:0 auto}
+.inhoud .knoppen .knop+.knop{margin-top:0}
+.midden{text-align:center}
+
+/* Rustige ruilen in het overzicht */
+.mat.klein{padding:12px 14px 13px;border-radius:24px;transition:scale .45s var(--veer)}
+button.mat.klein:active{scale:.985;transition-duration:.12s}
+.kop1{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 8px;font-size:1rem}
+.kop1 strong{font-weight:620;letter-spacing:-.008em;overflow-wrap:anywhere}
+.mat .pijltje,.bieder .pijltje,.aanbod .pijltje,.mensen .pijltje{rotate:none}
+.mat .zin{display:block;padding:10px 2px 0;font-size:.9375rem;line-height:1.35;color:var(--zacht);text-wrap:pretty}
+.mat .zin.let{color:var(--inkt);font-weight:580}
+.metknop{display:grid;gap:8px}
+.metknop .knop{min-height:48px;font-size:1rem}
+.oud summary{font-size:1rem}
+.oud .mat{margin-top:8px}
+.oud .rk{box-shadow:inset 0 0 0 .5px var(--rand)}
+.voorbeeldzin{padding:0 4px}
+/* Reacties op je eigen oproep */
+.oproep{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:12px;align-items:start}
+.oproep ul{display:grid;gap:8px}
+.bieder{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:58px;padding:9px 10px 10px 14px;border-radius:16px;background:var(--kaartwit);box-shadow:inset 0 0 0 .5px var(--kaartlijn),var(--kaartschaduw)}
+.bieder strong,.bieder small{display:block;overflow-wrap:anywhere}
+.bieder strong{font-weight:620}
+.bieder small{font-size:.8438rem;line-height:1.3;color:var(--zacht)}
+.oproep~.tekstknop{margin-top:6px}
+
+/* Een voorstel maken */
+.maak .vraag{padding:6px 4px 0}
+.maak>:is(.gevolg,.checks){padding:0 4px}
+.maak .onderkop{margin-top:-6px;padding:0 4px}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.hand .rk{--kh:128px;padding:11px 10px 11px 12px}
+.hand .rn{font-size:2.125rem}.hand .rn small{font-size:.9375rem}
+.hand .rt{font-size:.875rem;letter-spacing:-.035em}
+.maak[data-stap=geef] .tafel:not(:has(.voor)){--kh:96px}
+.hand .ru.let{font-size:.75rem;line-height:1.2;white-space:normal}
+:is(.rk.uit,.oudtafel .rk:not(.leeg)),[data-theme=dark] :is(.rk.uit,.oudtafel .rk:not(.leeg)){--rand:var(--kaartlijn);--zacht:inherit;--vul:inherit;cursor:default;background:var(--vul);color:var(--zacht);box-shadow:none}
+:is(.rk.uit,.oudtafel) .rn{font-weight:560}
+.oudtafel .teken{color:var(--zacht)}
+button.rk.uit:active{scale:1}
+.wegen{display:flex;flex-wrap:wrap;gap:8px}
+.pilknop{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 13px;border-radius:var(--pil);background:var(--vlak);box-shadow:var(--schaduw-klein);font-weight:580;letter-spacing:-.008em}
+.pilknop svg{width:18px;height:18px}
+.drie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.drie .pilknop{flex-direction:column;justify-content:center;gap:4px;min-height:66px;padding:9px 4px;border-radius:20px;font-size:.875rem;line-height:1.2;text-align:center}
+.drie .pilknop svg{width:21px;height:21px}
+.tussen{padding:6px 4px 0;color:var(--zacht);font-size:.875rem}
+.aanbod{padding:6px}
+.aanbod button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;min-height:78px;padding:8px 10px 8px 8px;border-radius:var(--rond-klein)}
+.tegel{display:grid;place-items:center;align-content:center;height:62px;border-radius:14px;background:var(--kaartwit);box-shadow:inset 0 0 0 .5px var(--kaartlijn),var(--kaartschaduw);font-size:.75rem;line-height:1.15;color:var(--zacht)}
+.tegel b{font-size:1.375rem;line-height:1.05;font-weight:660;letter-spacing:-.035em;color:var(--inkt)}
+.aanbod strong{display:block;font-size:1.0625rem;font-weight:620;letter-spacing:-.012em;line-height:1.25;overflow-wrap:anywhere}
+.wn{display:flex;flex-wrap:wrap;gap:0 9px;font-size:.9375rem;line-height:1.35}
+.tj{font-weight:560}
+.aanbod small{display:block;font-size:.8438rem;line-height:1.35;color:var(--zacht)}
+.aanbod small.let{color:var(--inkt);font-weight:560}
+.maak .zoek,.maak .namen{margin-top:0}
+.namen+.tussen{padding:14px 4px 8px}
+.namen .uit{cursor:default;color:var(--zacht);font-weight:450}
+.bericht{display:block;margin-top:4px}
+.bericht>span{display:block;padding:0 4px 7px;font-weight:600}
+.bericht small{font-size:.875rem;font-weight:400;color:var(--zacht)}
+.bericht textarea{display:block;width:100%;min-height:76px;padding:13px 16px;border:0;border-radius:var(--rond);background:var(--vlak);color:inherit;font:inherit;font-size:1.0625rem;line-height:1.35;box-shadow:inset 0 0 0 1px var(--haar);resize:none;field-sizing:content;-webkit-appearance:none;appearance:none}
+.bericht textarea::placeholder{color:var(--zacht);opacity:1}
+.bericht textarea:focus{outline:none;box-shadow:inset 0 0 0 2.5px var(--inkt)}
+
+/* Inloggen */
+.code.eigen input{text-transform:none;letter-spacing:.01em}
+
+/* Venster met een ruil */
+.pot{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-top:4px}
+.pot .gevolg,.pot .checks{padding-top:0}
+.pot blockquote{margin:0;justify-self:start;max-width:92%}
+.pot blockquote.mijn{justify-self:end;border-radius:16px 16px 5px 16px;background:var(--vul)}
+.pot .knoppen{margin-top:4px}
+.verloop{display:grid;gap:0;margin-top:4px;padding:6px 14px;border-radius:var(--rond-klein);background:var(--vul);list-style:none;font-size:.9375rem}
+.verloop li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.verloop li+li{border-top:1px solid var(--haar)}
+.verloop small{flex:none;font-size:.8438rem;color:var(--zacht)}
+
+/* Instellingen en collega's */
+.ruilinst .rijtje{min-height:60px}
+.mailstuk{padding-bottom:12px}
+.mailstuk+.rijtje{border-top:1px solid var(--haar)}
+.mailtip{justify-self:center;margin-top:6px;font-size:.9375rem;font-weight:560}
+.mailstuk .codefout{padding:8px 2px 0}
+.regel{display:flex;gap:8px}
+.regel .knop{min-height:48px;padding:0 18px;font-size:1rem}
+input.lijn{flex:1;min-width:0;height:48px;padding:0 16px;border:0;border-radius:24px;background:var(--vul);font-size:1.0625rem;-webkit-appearance:none;appearance:none}
+input.lijn::placeholder{color:var(--zacht);opacity:1}
+input.lijn:focus{outline:none;box-shadow:inset 0 0 0 2.5px var(--inkt)}
+.vraagt{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 12px}
+.vraagt .knop{flex:1;min-height:48px;font-size:1rem;padding:0 12px}
+.mensen{padding:6px}
+.mensen button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 10px;width:100%;min-height:60px;padding:8px 10px 8px 12px;border-radius:var(--rond-klein)}
+.mensen strong{display:block;font-weight:600;letter-spacing:-.008em;overflow-wrap:anywhere}
+.mensen small{display:block;font-size:.875rem;color:var(--zacht)}
+.mensen svg:not(.pijltje){width:20px;height:20px}
+.groteCode{padding:20px 12px;border-radius:var(--rond);background:var(--vlak);box-shadow:var(--schaduw-klein);font-size:clamp(1.5rem,8.4vw,2.25rem);font-weight:680;letter-spacing:-.02em;line-height:1.15;text-align:center;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.terugk{display:inline-flex;align-items:center;gap:4px;justify-self:start}
+.terugk svg{width:18px;height:18px}
+
+/* De chef */
+#chefinhoud{display:grid;gap:12px}
+#chefinhoud .mat h2+p{margin-top:4px;color:var(--zacht)}
+.chefrij{display:grid;gap:10px;margin-top:16px}
+.chefrij li{display:grid;grid-template-columns:138px minmax(0,1fr);align-items:center;gap:16px}
+.chefrij .rk{--kh:128px}
+.chefrij .rn{font-size:2.25rem}
+.chefrij strong{display:block;font-size:1.25rem;font-weight:660;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
+.chefrij p span{color:var(--zacht);overflow-wrap:anywhere}
+#chefinhoud .mat p strong{color:var(--inkt);font-weight:600}
+#chefinhoud .mat .nogdoen{margin-top:8px;color:var(--inkt);font-weight:600;text-wrap:balance}
+.eind{text-align:center}
+.eind .chefrij{text-align:left}
+.eind blockquote{margin:12px 0 0}
+.stempel{display:grid;place-items:center;width:64px;height:64px;margin:8px auto 14px;border-radius:50%;background:var(--kaartwit);box-shadow:var(--kaartschaduw)}
+.stempel.om{background:var(--vlak)}
+.stempel svg{width:32px;height:32px;stroke-width:2.2}
+
+@media (max-width:359px){
+  .mat{padding:12px}.tafel{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)}
+  .teken{width:34px;height:34px;margin:0 -6px;translate:0 calc(-1*(var(--kh,148px) - 34px)/2)}
+  .rk{padding:11px}.rt{font-size:1rem}.rn{font-size:2.375rem}.klein .rt{font-size:.9375rem}.rk.klein{padding:8px 10px 9px}
+  .hand{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hand .rk{--kh:118px}.hand .rt{font-size:1rem}.rk.leeg{font-size:.875rem}
+  .oproep{grid-template-columns:minmax(0,1fr)}
+  .chefrij li{grid-template-columns:126px minmax(0,1fr);gap:12px}
+}
+@media (max-width:299px){
+  #ruilen .kop:has(#ruilterug:not([hidden])) h1{grid-row:2}
+  .tafel{grid-template-columns:minmax(0,1fr);gap:8px}.teken{display:none}.rk{--kh:auto;height:auto}.rt{white-space:normal}
+  .chefrij li,.regel{grid-template-columns:minmax(0,1fr);flex-wrap:wrap}.knoppen .knop{flex:1 1 100%}
+}
+@media (min-width:700px){
+  .hand{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+  .maak .tafel,.pot .tafel{width:100%;max-width:400px;margin:0 auto}
+  article.mat:has(>.tafel){display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:22px;padding:18px}
+  article.mat:has(>.tafel)>*{grid-column:2}
+  article.mat>.tafel{grid-column:1;grid-row:1/span 7;align-self:start}
+  article.mat .gevolg{padding-top:0}
+  .mat.klein .tafel{max-width:400px}
+}
+@media (min-width:1040px){
+  #ruilen{max-width:760px}
+  article.mat:has(>.tafel){grid-template-columns:344px minmax(0,1fr);column-gap:28px;padding:20px}
+  .deel:has(>.mat.klein+.mat.klein){grid-template-columns:repeat(2,minmax(0,1fr))}.deel:has(>.mat.klein+.mat.klein)>h2{grid-column:1/-1}
+  .ruilblad>.knop.vol,.maak>.knop.vol{width:auto;min-width:300px;justify-self:center}
+  .inlog{max-width:520px;margin:0 auto}
+}
+@media (hover:hover){
+  button.rk:not(.uit):hover{scale:1.02}button.rk:not(.uit):active{scale:.97}
+  .aanbod button:hover,.mensen button:hover{background:var(--vul)}
+  button.mat.klein:hover{background:color-mix(in srgb,var(--inkt) 8%,transparent)}
+  :is(.mat,.bieder,.aanbod,.mensen) :is(button,.kop1):hover .pijltje,button.mat:hover .pijltje{opacity:1}
+}
+@media (forced-colors:active){.mat,.rk,.bieder,.teken,.tegel{border:1px solid CanvasText;background:Canvas}.rk.om{outline:2px solid Highlight;outline-offset:-4px}}
+@media (prefers-contrast:more){.rk,.bieder,.mat{box-shadow:0 0 0 1px var(--haar)}}

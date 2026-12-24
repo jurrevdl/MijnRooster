@@ -1,7 +1,7 @@
 // Zet licht of donker voordat er iets getekend wordt, zodat het scherm niet flitst.
 (function (g) {
   'use strict';
-  const SLEUTEL = 'mijnrooster.thema', KEUZES = ['licht', 'donker', 'telefoon'], KLEUR = { light: '#ffffff', dark: '#0a0a0a' };
+  const SLEUTEL = 'mijnrooster.thema', KEUZES = ['licht', 'donker', 'telefoon'], KLEUR = { light: '#ededf0', dark: '#0a0a0b' };
   const donker = matchMedia('(prefers-color-scheme: dark)');
   let keuze = 'telefoon';
   function lees() {

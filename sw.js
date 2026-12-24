@@ -1,8 +1,8 @@
 // Zorgt dat de app snel en ook zonder internet opent. Bewaart alleen de app zelf, nooit roosters.
 // Let op: verhoog het nummer bij elke wijziging aan de app, anders krijgt niemand de nieuwe versie.
 'use strict';
-const VOOR = 'mijnrooster-', CACHE = VOOR + 'v9';
-const SCHIL = ['./', 'index.html', 'stijl.css', 'thema.js', 'lezer.js', 'voorbeeld.js', 'verbinding.js', 'app.js', 'manifest.webmanifest',
+const VOOR = 'mijnrooster-', CACHE = VOOR + 'v12';
+const SCHIL = ['./', 'index.html', 'stijl.css', 'ruilen.css', 'thema.js', 'lezer.js', 'slim.js', 'voorbeeld.js', 'verbinding.js', 'app.js', 'ruilen.js', 'manifest.webmanifest',
   'icoon-192.png', 'icoon-512.png', 'icoon-maskable-512.png', 'apple-touch-icon.png'];
 const url = (p) => new URL(p, self.registration.scope).href;
 

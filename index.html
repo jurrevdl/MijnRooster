@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ededf0">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="MijnRooster">
@@ -14,20 +14,28 @@
 <title>MijnRooster</title>
 <script src="thema.js"></script>
 <link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="ruilen.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icoon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <svg class="sr" aria-hidden="true" focusable="false">
-  <symbol id="i-neer" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></symbol>
-  <symbol id="i-rechts" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></symbol>
-  <symbol id="i-links-pijl" viewBox="0 0 24 24"><path d="M21 12H4M10 5l-7 7 7 7"/></symbol>
-  <symbol id="i-rechts-pijl" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7"/></symbol>
-  <symbol id="i-kruis" viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17"/></symbol>
-  <symbol id="i-regel" viewBox="0 0 24 24"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></symbol>
-  <symbol id="i-zon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.500 17.500l1.700 1.700M4.800 19.200l1.700-1.700M17.500 6.500l1.700-1.700"/></symbol>
-  <symbol id="i-maan" viewBox="0 0 24 24"><path d="M20 14.500A8.600 8.600 0 0 1 9.500 4 8.600 8.600 0 1 0 20 14.500z" fill="currentColor"/></symbol>
+  <symbol id="i-neer" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol>
+  <symbol id="i-links" viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></symbol>
+  <symbol id="i-rechts" viewBox="0 0 24 24"><path d="M9.500 5.500L16 12l-6.500 6.500"/></symbol>
+  <symbol id="i-kruis" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
+  <symbol id="i-vink" viewBox="0 0 24 24"><path d="M5 12.500l4.700 4.700L19 7.500"/></symbol>
+  <symbol id="i-zoek" viewBox="0 0 24 24"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500l4.700 4.700"/></symbol>
+  <symbol id="i-rooster" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="4.500"/><path d="M3.800 10.200h16.400M8.200 3v3.600M15.800 3v3.600"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8.200" r="3.500"/><path d="M2.700 19.500c.6-3.500 3-5.200 6.300-5.200s5.700 1.700 6.300 5.200M15.600 4.900a3.500 3.500 0 0 1 0 6.600M18 14.800c1.900.8 3 2.300 3.300 4.700"/></symbol>
+  <symbol id="i-ruil" viewBox="0 0 24 24"><path d="M4 8.300h15.500M15.700 4.500l3.800 3.800-3.800 3.800M20 15.700H4.500M8.300 11.900l-3.800 3.800 3.800 3.800"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.500v13M5.500 12h13"/></symbol>
+  <symbol id="i-letop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.700"/><path d="M12 7.700v4.800M12 16v.1"/></symbol>
+  <symbol id="i-deel" viewBox="0 0 24 24"><path d="M12 14.500V3.800M8 7.500l4-3.900 4 3.900M7 11H5.800v9h12.400v-9H17"/></symbol>
+  <symbol id="i-regel" viewBox="0 0 24 24"><path d="M3.500 7.500h8.300M17.200 7.500h3.300M3.500 16.500h3.300M12.200 16.500h8.300"/><circle cx="14.500" cy="7.500" r="2.700"/><circle cx="9.500" cy="16.500" r="2.700"/></symbol>
+  <symbol id="i-zon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.800v2M12 19.200v2M2.800 12h2M19.200 12h2M5.500 5.500l1.400 1.400M17.100 17.100l1.400 1.400M5.500 18.500l1.400-1.400M17.100 6.900l1.400-1.400"/></symbol>
+  <symbol id="i-maan" viewBox="0 0 24 24"><path d="M19.800 14.600A8.200 8.200 0 0 1 9.400 4.200a8.200 8.200 0 1 0 10.400 10.400z"/></symbol>
 </svg>
 
 <main id="app">
@@ -35,87 +43,99 @@
 
   <!-- Eerste gebruik -->
   <section id="welkom" class="welkom" hidden>
+    <button type="button" class="rond glas" data-thema role="switch" aria-label="Donker scherm"><svg><use href="#i-maan"/></svg></button>
     <div class="motief" id="motief" aria-hidden="true"></div>
     <div class="intro">
-      <h1 class="c" tabindex="-1">Wanneer<br>werk ik?</h1>
+      <h1 tabindex="-1">Wanneer werk ik?</h1>
       <p id="welkomtekst">Kies het weekrooster uit Excel. Je ziet meteen je tijden, je vrije dagen en wie er nog meer werkt.</p>
       <div id="welkomcode" hidden></div>
       <button type="button" class="knop vol" data-doe="kies" id="kiesknop"><span>Kies je roosters</span><i class="loop"></i></button>
       <p class="sleep">Of sleep de bestanden naar dit scherm.</p>
       <div id="fouten" role="alert"></div>
-      <div class="naast"><button type="button" class="tekstknop" data-doe="voorbeeld">Bekijk een voorbeeld</button><button type="button" class="tekstknop" data-doe="code" id="anderecode" hidden>Andere code</button></div>
+      <div class="naast"><button type="button" class="tekstknop" data-doe="voorbeeld">Bekijk een voorbeeld</button><button type="button" class="tekstknop" data-doe="code" id="anderecode" hidden>Andere app-code</button></div>
       <p class="stil" id="welkomprive">Je bestanden blijven op dit apparaat. Er wordt niets verstuurd.</p>
       <p class="stil" id="ios" hidden>Zet MijnRooster eerst op je beginscherm (Deel, Zet op beginscherm) en kies daar je roosters. Zo blijven ze bewaard.</p>
     </div>
   </section>
 
   <!-- Wie ben jij? -->
-  <section id="wie" class="wie" hidden>
-    <header><h1 class="c" tabindex="-1">Wie ben jij?</h1><button type="button" class="rond" data-doe="wieterug" id="wieterug" aria-label="Sluiten"><svg width="20" height="20"><use href="#i-kruis"/></svg></button></header>
-    <p id="wieuitleg">Tik op je naam. Die staat er zoals in het rooster.</p>
-    <label class="zoek" id="zoekvak"><span class="sr">Zoek je naam</span><input id="zoek" type="search" placeholder="Zoek je naam" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
-    <div id="namen"></div>
+  <section id="wie" class="smalscherm" hidden>
+    <header class="kop"><h1 tabindex="-1">Wie ben jij?</h1><button type="button" class="rond glas" data-thema role="switch" aria-label="Donker scherm"><svg><use href="#i-maan"/></svg></button><button type="button" class="rond glas" data-doe="wieterug" id="wieterug" aria-label="Sluiten"><svg><use href="#i-kruis"/></svg></button></header>
+    <p class="onderkop" id="wieuitleg">Tik op je naam.</p>
+    <label class="zoek" id="zoekvak"><span class="sr">Zoek je naam</span><svg aria-hidden="true"><use href="#i-zoek"/></svg><input id="zoek" type="search" placeholder="Zoek je naam" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
+    <ul id="namen" class="kaart namen"></ul>
     <p id="geennaam" class="stil" role="status"></p>
     <div class="uitweg"><p id="uitwegtekst">Staat je naam er niet bij?</p><button type="button" class="knop licht vol" data-doe="kies">Kies een ander rooster</button><button type="button" class="tekstknop" data-doe="opnieuw" id="opnieuw">Opnieuw beginnen</button></div>
   </section>
 
   <!-- Een andere code invullen (alleen als het rooster uit de mail komt) -->
-  <section id="codescherm" class="wie" hidden>
-    <header><h1 class="c" tabindex="-1" id="code-titel">Je code</h1><button type="button" class="rond" data-doe="codeterug" aria-label="Sluiten"><svg width="20" height="20"><use href="#i-kruis"/></svg></button></header>
-    <p id="codeuitleg"></p>
+  <section id="codescherm" class="smalscherm" hidden>
+    <header class="kop"><h1 tabindex="-1">App-code</h1><button type="button" class="rond glas" data-thema role="switch" aria-label="Donker scherm"><svg><use href="#i-maan"/></svg></button><button type="button" class="rond glas" data-doe="codeterug" aria-label="Sluiten"><svg><use href="#i-kruis"/></svg></button></header>
+    <p class="onderkop" id="codeuitleg"></p>
     <div id="codevak"></div>
     <p class="stil" id="codestil"></p>
   </section>
 
-  <!-- Het rooster -->
+  <!-- Rooster en Team: delen de week, de kop en het vegen -->
   <section id="rooster" hidden>
-    <header class="kop" id="kop">
-      <div class="kopr">
-        <h1><button type="button" class="wk" id="wk" aria-haspopup="dialog"><span class="c">Week <span class="rol" id="wnr"></span></span><svg width="16" height="16" aria-hidden="true"><use href="#i-neer"/></svg><span class="sr">, kies een andere week</span></button></h1>
-        <button type="button" class="vandaag" id="vandaag" hidden>Vandaag</button>
-        <div class="pijl">
-          <button type="button" id="vorige" aria-label="Vorige week"><svg width="24" height="24"><use href="#i-links-pijl"/></svg></button>
-          <button type="button" id="volgende" aria-label="Volgende week"><svg width="24" height="24"><use href="#i-rechts-pijl"/></svg></button>
-        </div>
+    <header class="kop weekkop" id="kop">
+      <h1><button type="button" class="wk" id="wk" aria-haspopup="dialog">Week <span class="rol" id="wnr"></span><svg aria-hidden="true"><use href="#i-neer"/></svg><span class="sr">, kies een andere week</span></button></h1>
+      <div class="pijl glas">
+        <button type="button" id="vorige" aria-label="Vorige week"><svg><use href="#i-links"/></svg></button>
+        <button type="button" id="volgende" aria-label="Volgende week"><svg><use href="#i-rechts"/></svg></button>
       </div>
-      <div class="data"><span id="data" aria-live="polite"></span><span id="totaal" class="totaal"></span>
-        <div class="keus wd-keus" id="weekdag" role="group" aria-label="Laat zien"><button type="button" data-modus="week">Week</button><button type="button" data-modus="dag">Dag</button></div></div>
+      <button type="button" class="rond glas" data-thema role="switch" aria-label="Donker scherm"><svg><use href="#i-maan"/></svg></button>
+      <div class="data"><span id="data" aria-live="polite"></span><button type="button" class="vandaag" id="vandaag" hidden>Vandaag</button><span id="totaal" class="totaal"></span></div>
+      <div class="keus" id="weekdag" role="group" aria-label="Laat zien" hidden><i></i><button type="button" data-modus="dag">Dag</button><button type="button" data-modus="week">Week</button></div>
+      <div class="strook" id="strook" role="group" aria-label="Kies een dag" hidden></div>
     </header>
     <div class="vlak" id="vlak"></div>
   </section>
+
+  <!-- Ruilen: wordt gevuld door ruilen.js -->
+  <section id="ruilen" class="smalscherm" hidden>
+    <header class="kop"><button type="button" class="rond glas" id="ruilterug" aria-label="Terug" hidden><svg><use href="#i-links"/></svg></button><h1 tabindex="-1" id="ruiltitel">Ruilen</h1><button type="button" class="rond glas" data-thema role="switch" aria-label="Donker scherm"><svg><use href="#i-maan"/></svg></button></header>
+    <div id="ruilinhoud"><div class="kaart straks"><h2>Ruilen laadt niet</h2><p>Sluit de app en open hem opnieuw. Je rooster werkt gewoon.</p></div></div>
+  </section>
+
+  <!-- Instellingen: ruilen.js vult het stuk "inst-ruil" -->
+  <section id="instellingen" class="smalscherm" hidden>
+    <header class="kop"><h1 tabindex="-1">Instellingen</h1><button type="button" class="rond glas" data-thema role="switch" aria-label="Donker scherm"><svg><use href="#i-maan"/></svg></button></header>
+    <div id="instinhoud"></div>
+  </section>
+
+  <!-- De chef opent een link uit zijn mail. Werkt zonder code en zonder rooster; wordt gevuld door ruilen.js -->
+  <section id="chef" class="smalscherm" hidden></section>
 </main>
 
-<nav class="balk" id="balk" aria-label="Hoofdmenu"><div>
-  <div class="tabs" id="tabs"><button type="button" data-v="mijn" data-t="Mijn rooster">Mijn rooster</button><button type="button" data-v="team" data-t="Hele team">Hele team</button><i></i></div>
-  <div class="rechts">
-    <button type="button" class="thema" id="thema" role="switch" aria-label="Donker scherm"><span class="spoor"><svg width="15" height="15"><use href="#i-zon"/></svg><svg width="14" height="14"><use href="#i-maan"/></svg><i></i></span></button>
-    <button type="button" class="rond" id="instknop" aria-label="Instellingen" aria-haspopup="dialog"><svg width="24" height="24"><use href="#i-regel"/></svg></button>
-  </div>
-</div></nav>
+<nav class="balk glas" id="balk" aria-label="Hoofdmenu" hidden>
+  <i class="bel" aria-hidden="true"></i>
+  <button type="button" data-v="mijn"><svg aria-hidden="true"><use href="#i-rooster"/></svg><span>Rooster</span></button>
+  <button type="button" data-v="team"><svg aria-hidden="true"><use href="#i-team"/></svg><span>Team</span></button>
+  <button type="button" data-v="ruilen"><svg aria-hidden="true"><use href="#i-ruil"/></svg><span>Ruilen</span><b class="aantal" id="ruilaantal" hidden></b></button>
+  <button type="button" data-v="inst" id="instknop"><svg aria-hidden="true"><use href="#i-regel"/></svg><span>Instellingen</span></button>
+</nav>
 
 <dialog id="kies" class="blad-op" aria-labelledby="kt">
-  <header><h2 id="kt">Kies een week</h2><button type="button" class="rond" data-sluit aria-label="Sluiten"><svg width="20" height="20"><use href="#i-kruis"/></svg></button></header>
-  <ul id="klijst"></ul>
-</dialog>
-
-<dialog id="inst" class="blad-op" aria-labelledby="it">
-  <header><h2 id="it">Instellingen</h2><button type="button" class="rond" data-sluit aria-label="Sluiten"><svg width="20" height="20"><use href="#i-kruis"/></svg></button></header>
-  <div id="instinhoud"></div>
+  <header><h2 id="kt">Kies een week</h2><button type="button" class="rond" data-sluit aria-label="Sluiten"><svg><use href="#i-kruis"/></svg></button></header>
+  <ul id="klijst" class="kaart"></ul>
 </dialog>
 
 <dialog id="uitslag" class="blad-op" aria-labelledby="ut">
-  <header><h2 id="ut"></h2><button type="button" class="rond" data-sluit aria-label="Sluiten"><svg width="20" height="20"><use href="#i-kruis"/></svg></button></header>
+  <header><h2 id="ut"></h2><button type="button" class="rond" data-sluit aria-label="Sluiten"><svg><use href="#i-kruis"/></svg></button></header>
   <div id="uitinhoud"></div>
 </dialog>
 
 <div id="seintje" class="seintje" role="status" hidden></div>
-<div id="los" class="los" hidden><span class="c">Laat maar los</span></div>
+<div id="los" class="los" hidden><span>Laat maar los</span></div>
 <input id="bestand" type="file" multiple hidden accept=".xlsx,.xlsm,.zip,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/zip,application/x-zip-compressed">
 <noscript>Deze app heeft JavaScript nodig.</noscript>
 
 <script src="lezer.js"></script>
+<script src="slim.js"></script>
 <script src="voorbeeld.js"></script>
 <script src="verbinding.js"></script>
 <script src="app.js"></script>
+<script src="ruilen.js"></script>
 </body>
 </html>
